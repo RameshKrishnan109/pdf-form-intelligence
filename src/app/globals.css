@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "IBM Plex Sans", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* FormSync AI Design System Colors */
+  --color-fs-primary: #00071b;
+  --color-fs-on-primary: #ffffff;
+  --color-fs-primary-container: #0f1f3d;
+  --color-fs-on-primary-container: #7887ab;
+  --color-fs-secondary: #0051d5;
+  --color-fs-secondary-container: #316bf3;
+  --color-fs-on-secondary-container: #fefcff;
+  --color-fs-secondary-fixed: #dbe1ff;
+  --color-fs-surface: #fbf8fc;
+  --color-fs-surface-container-lowest: #ffffff;
+  --color-fs-surface-container-low: #f5f3f6;
+  --color-fs-surface-container: #efedf0;
+  --color-fs-surface-container-high: #eae7ea;
+  --color-fs-surface-container-highest: #e4e2e5;
+  --color-fs-surface-bright: #fbf8fc;
+  --color-fs-surface-variant: #e4e2e5;
+  --color-fs-on-surface: #1b1b1e;
+  --color-fs-on-surface-variant: #45474e;
+  --color-fs-outline: #75777e;
+  --color-fs-outline-variant: #c5c6ce;
+  --color-fs-error: #ba1a1a;
+  --color-fs-error-container: #ffdad6;
+  --color-fs-surface-tint: #505e80;
+}
+
+:root {
+  --background: #fbf8fc;
+  --foreground: #1b1b1e;
+  --card: #ffffff;
+  --card-foreground: #1b1b1e;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b1e;
+  --primary: #0f1f3d;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f3f6;
+  --secondary-foreground: #1b1b1e;
+  --muted: #efedf0;
+  --muted-foreground: #45474e;
+  --accent: #dbe1ff;
+  --accent-foreground: #00071b;
+  --destructive: #ba1a1a;
+  --border: #c5c6ce;
+  --input: #c5c6ce;
+  --ring: #316bf3;
+  --chart-1: #316bf3;
+  --chart-2: #0051d5;
+  --chart-3: #0f1f3d;
+  --chart-4: #7887ab;
+  --chart-5: #505e80;
+  --radius: 0.5rem;
+  --sidebar: #f5f3f6;
+  --sidebar-foreground: #1b1b1e;
+  --sidebar-primary: #0f1f3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dbe1ff;
+  --sidebar-accent-foreground: #00071b;
+  --sidebar-border: #c5c6ce;
+  --sidebar-ring: #316bf3;
+}
+
+.dark {
+  --background: #1b1b1e;
+  --foreground: #e4e2e5;
+  --card: #0f1f3d;
+  --card-foreground: #e4e2e5;
+  --popover: #0f1f3d;
+  --popover-foreground: #e4e2e5;
+  --primary: #b7c6ed;
+  --primary-foreground: #0f1f3d;
+  --secondary: #303033;
+  --secondary-foreground: #e4e2e5;
+  --muted: #303033;
+  --muted-foreground: #7887ab;
+  --accent: #303033;
+  --accent-foreground: #e4e2e5;
+  --destructive: #ba1a1a;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.15);
+  --ring: #316bf3;
+  --chart-1: #316bf3;
+  --chart-2: #0051d5;
+  --chart-3: #b7c6ed;
+  --chart-4: #7887ab;
+  --chart-5: #505e80;
+  --sidebar: #1b1b1e;
+  --sidebar-foreground: #e4e2e5;
+  --sidebar-primary: #b7c6ed;
+  --sidebar-primary-foreground: #0f1f3d;
+  --sidebar-accent: #303033;
+  --sidebar-accent-foreground: #e4e2e5;
+  --sidebar-border: rgba(255,255,255,0.1);
+  --sidebar-ring: #316bf3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Material Symbols icon font */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@utility font-headline-lg {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@utility font-headline-md {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@utility font-headline-sm {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@utility font-label-md {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+@utility font-label-sm {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+@utility font-body-lg {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@utility font-body-md {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@utility font-body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@utility font-code-md {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
