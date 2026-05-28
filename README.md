@@ -56,18 +56,26 @@ The app is structured around a **split-panel layout** that keeps two synchronize
 
 When a user uploads a PDF:
 
-1. The client sends the file to `POST /api/extract-fields`.
-2. The server renders page 1 to a base64 PNG using pdfjs.
-3. The image is sent to GPT-4o Vision with a structured prompt that requests field metadata (label, type, bounding box coordinates).
+1. The client sends the PDF file to `POST /api/extract-fields`.
+2. The server converts the PDF to base64 and sends it directly to GPT-4o-mini with file type (`data:application/pdf;base64,...`).
+3. GPT-4o-mini analyzes the PDF with a structured prompt to extract field metadata (label, type, value, bounding box coordinates).
 4. The response is validated with **Zod** (`ExtractionResultSchema`). On failure, an error is shown to the user.
 
 ### Coordinate Mapping
 
-PDF coordinates use a bottom-left origin (72 pts/inch). The overlay layer converts to CSS top-left origin:
+Bounding boxes use **normalized coordinates** (fractions of page dimensions) with a **top-left origin**:
+
+- `x=0.0` → left edge of page, `x=1.0` → right edge
+- `y=0.0` → top edge of page, `y=1.0` → bottom edge
+- `width` and `height` are also fractions (0.0–1.0)
+
+The overlay layer converts normalized coordinates to CSS pixels:
 
 ```
-cssTop  = (pageHeight - bbox.y - bbox.height) * scale
-cssLeft = bbox.x * scale
+cssLeft = bbox.x * containerWidth
+cssTop  = bbox.y * containerHeight
+cssWidth = bbox.width * containerWidth
+cssHeight = bbox.height * containerHeight
 ```
 
 ### Technology Choices
@@ -80,7 +88,7 @@ cssLeft = bbox.x * scale
 | State | Zustand | Minimal boilerplate, fine-grained subscriptions |
 | Validation | Zod | Runtime schema validation for AI responses |
 | Animations | Framer Motion | Declarative layout animations for overlays |
-| AI | OpenAI GPT-4o Vision | Best-in-class multimodal understanding |
+| AI | OpenAI GPT-4o-mini | Fast, cost-effective multimodal model with native PDF support |
 
 ---
 
